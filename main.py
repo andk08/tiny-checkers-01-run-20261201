@@ -63,7 +63,7 @@ class G:
   vs=gn(B,W,K,y)
   if not vs:return -100000+pl
   if d<=0 and not vs[0][0]>>11:
-   x=ma+ps+ma*(24-np_)//96
+   x=ma+ps+ma*(24-np_)//96+2*len(vs)
    return x if not y else -x
   def o(v):
    x=0
@@ -125,7 +125,7 @@ while g["status"]!="done":
    else:W|=1<<i
    if j%2==0:K|=1<<i
  y=s[1]!='b';qu=int(s[2]);np_=(B|W).bit_count()
- e.b=(10000,16000,30000)[(np_<10)+(np_<16)]
+ e.b=(12000,16000,30000)[(np_<10)+(np_<16)]
  v=e.bm(B,W,K,y,qu,g["plies"])
  t="".join(Q[x] for x in v[1])
  if t not in g["legal_moves"]:t=g["legal_moves"][0]
